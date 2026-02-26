@@ -1,0 +1,33 @@
+Question
+========
+
+Which of the following statements about the abbreviation of `BLUE` in the context of the OLS estimator is correct? `BLUE` means...
+
+Answerlist
+----------
+* Best Linear Unconditional Estimator.
+* Biased Linear Unconditional Estimator.
+* Best Linear Unbiased Estimator.
+* Binary Linear Unbiased Estimator.
+* Best Linear Unbiased Exception.
+
+
+Solution
+========
+
+Answerlist
+----------
+
+* False.
+* False.
+* True.
+* False.
+* False.
+
+
+Meta-information
+================
+exname: BLUE
+extype: mchoice
+exsolution: 00100
+exshuffle: TRUE

@@ -1,0 +1,66 @@
+
+```{r datagen,echo=FALSE,results='hide',warning=FALSE,message=FALSE}
+library(dplyr)
+library(knitr)
+
+n = 5
+rd = 2
+m = sample(c(2,3),size=1)
+y = rep(1,n)
+for (i in 2:(n-1)){
+    y[i] = y[i-1] + i
+}
+y[n] = sample(c(20,30),size=1)
+df = data.frame(y = y,group = c(rep("g1",m),rep("g2",times=(n-m))))
+df = df[sample(1:n),]
+es = df %>%
+    group_by(group) %>%
+    summarize(m = mean(y))
+b = round(diff(es$m),rd)
+bnot = round(b + runif(1,1,2), rd)
+bols = lm(y ~ group, data = df)
+
+questions <- character(2)
+solution = sample(c(TRUE,FALSE),size =2, replace = TRUE)
+questions[1] <- paste0("The value of $\\alpha$ is equal to ",ifelse(solution[1],b,bnot))
+questions[2] <- paste0("An unbiased estimate for $\\alpha$ requires that ",ifelse(solution[2], "$E[e|g] = 0$", "$E[e|g] \\neq 0$"))
+questions[3] <- "None of the above statements are correct."
+solution <- c(solution, !any(solution))
+
+```
+
+Question
+========
+
+You are given the following dataset on two variables, `y` and `group`:
+
+```{r,echo=FALSE,rownames.print=FALSE}
+df
+```
+
+where `g1` and `g2` are group indicators. Let's posit the model 
+
+$$y_i = b_0 + \alpha g_i + e_i$$
+
+where $g_i$ is a dummy variable that is equal to 1 if `group` is equal to `g2`, and zero otherwise. Which of the following statements are correct? Please round to `r rd` digits.
+
+```{r questionlist, echo = FALSE, results = "asis"}
+answerlist(questions, markup = "markdown")
+```
+
+Solution
+=======
+
+You can compute the value of the coefficient on the dummy variable by just substracting the conditional means of group outcomes, i.e. $E[y|g2] - E[y|g1] = `r b`$. The ols estimate of running in R `lm(y ~ group, data = df)` is accordingly `r coef(bols)[2]`.
+
+The conditional mean assumption is $E[e|g] = 0$.
+
+```{r solutionlist, echo = FALSE, results = "asis"}
+answerlist(ifelse(solution, "True", "False"), markup = "markdown")
+```
+
+Meta-information
+================
+extype: mchoice
+exsolution: `r mchoice2string(solution)`
+exname: dummy
